@@ -17,19 +17,22 @@ namespace KimJueun2649073
     public: 
         eBook (const std::string& t = "no title yet",
              int d = 1, int p = 0, int r=80)
-            : book{t,d,p}, rate{r}{testRate(); price*=double(rate)/100;}
+            : book{t,d,p}, rate{r}{testRate();}
 
         int getRate() const {return rate;}
         void setRate(int r) 
         {
             rate=r; testRate();
-            price*=double(rate)/100;
         }
-        void print(std::ostream& os=std::cout) const
+        int getPrice() const override
+        {
+            return price*rate/100;
+        }
+        void print(std::ostream& os=std::cout) const override
         {
             os << title << "(";
             os.width(4); os.fill('0');
-            os << id << "): " << price << " won (" << rate << " eBook)\n";
+            os << id << "): " << getPrice() << " won (" << rate << "% discount eBook)\n";
         }
         friend std::ostream& operator<< (std::ostream& os, const eBook& e)
         {

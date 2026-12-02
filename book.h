@@ -43,7 +43,9 @@ namespace KimJueun2649073
         :title{t}, id{d}, price{p}
         {
             testID(); testPrice();
-        }    
+        }
+        virtual ~book(){};
+        
         void input(std::istream& is=std::cin)//book b; b.input();
         {
             //std::cin ---> is
@@ -62,7 +64,7 @@ namespace KimJueun2649073
         void setID(int d){id = d; testID();}
         void setPrice(int p){price = p; testPrice();}
         void setTitle(const std::string& t){title = t;}
-        void print(std::ostream& os=std::cout) const
+        virtual void print(std::ostream& os=std::cout) const
         {
             os << title << "(";
             os.width(4); os.fill('0');
@@ -75,7 +77,7 @@ namespace KimJueun2649073
         }
         const std::string& getTitle() const {return title;}
         int getID() const {return id;}
-        int getPrice() const {return price;}
+        virtual int getPrice() const {return price;}
         book& operator++()
         {
             ++price;
